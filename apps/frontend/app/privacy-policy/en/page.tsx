@@ -35,6 +35,9 @@ export default function PrivacyPolicyEnPage() {
             All images and records are stored in protected backend systems with role-based access control and audit mechanisms; only authorized medical staff or administrators may view and process them within the scope necessary for their duties.
           </p>
           <p>
+            To understand how the system is used and to keep improving the service, this site uses Google Tag Manager and Google Analytics, which set cookies to collect usage statistics that contain no personally identifying information (such as pages visited, time on page, and device and browser type). These statistics do not include your uploaded images, medical record data, or AI analysis results, and are not linked to that clinical data. You may disable them through your browser or device cookie and tracking settings without affecting the care features of this system.
+          </p>
+          <p>
             AI outputs provided by this system are for risk reference only and do not constitute medical diagnosis or treatment advice; final determinations are made by qualified healthcare professionals. If you have questions about data use, retention, or access management, please contact the hospital or the system administration unit.
           </p>
           <p>

@@ -152,6 +152,7 @@ jobs:
             NEXT_PUBLIC_API_BASE_URL=/api
             NEXT_PUBLIC_LIFF_ID=${{ vars.PDCARE_PROD_LIFF_ID }}
             NEXT_PUBLIC_SITE_URL=https://pd.lu.im.ntu.edu.tw
+            NEXT_PUBLIC_GTM_ID=GTM-MDLGH978
           tags: ${{ env.REGISTRY }}/${{ env.OWNER }}/${{ env.FRONTEND_IMAGE }}:${{ env.PROD_FRONTEND_TAG }}
           # Separate scope from the dev build: the NEXT_PUBLIC_* build-args
           # differ, so the two share no final layers.

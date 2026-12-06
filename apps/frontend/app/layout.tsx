@@ -1,6 +1,10 @@
 import type { Metadata, Viewport } from "next";
 import { Toaster } from "sonner";
 import "./globals.css";
+import {
+  GoogleTagManager,
+  GoogleTagManagerNoScript,
+} from "@/components/analytics/google-tag-manager";
 import { getSiteUrl } from "@/lib/blog/seo";
 import { publicPageMetadata } from "@/lib/seo/page-metadata";
 
@@ -37,8 +41,10 @@ export default function RootLayout({
   return (
     <html lang="zh-TW" suppressHydrationWarning>
       <body className="antialiased font-sans bg-white" suppressHydrationWarning>
+        <GoogleTagManagerNoScript />
         {children}
         <Toaster position="top-right" richColors closeButton />
+        <GoogleTagManager />
       </body>
     </html>
   );

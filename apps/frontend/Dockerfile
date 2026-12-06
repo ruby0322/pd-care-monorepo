@@ -21,6 +21,10 @@ ENV NEXT_PUBLIC_LIFF_ID=${NEXT_PUBLIC_LIFF_ID}
 ARG NEXT_PUBLIC_SITE_URL=https://pd.lu.im.ntu.edu.tw
 ENV NEXT_PUBLIC_SITE_URL=${NEXT_PUBLIC_SITE_URL}
 
+# Empty by default: Google Tag Manager only loads where the ID is passed in.
+ARG NEXT_PUBLIC_GTM_ID=
+ENV NEXT_PUBLIC_GTM_ID=${NEXT_PUBLIC_GTM_ID}
+
 RUN npm run build
 
 FROM node:20-bookworm-slim AS runner
