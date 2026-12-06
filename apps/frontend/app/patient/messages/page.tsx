@@ -1,11 +1,11 @@
 "use client";
 
-import Image from "next/image";
 import Link from "next/link";
 import { useRouter } from "next/navigation";
 import { useCallback, useEffect, useMemo, useState } from "react";
 import { ChevronLeft, ChevronRight, MessageSquare, RefreshCw } from "lucide-react";
 
+import { ZoomableImagePreview } from "@/components/zoomable-image-preview";
 import {
   fetchPatientMessages,
   markAllPatientMessagesRead,
@@ -153,16 +153,13 @@ export default function PatientMessagesPage() {
               className="rounded-2xl border border-zinc-100 bg-white p-3 shadow-sm shadow-zinc-100/40"
             >
               <div className="flex gap-3">
-                <div className="h-16 w-16 shrink-0 overflow-hidden rounded-xl bg-zinc-100">
-                  <Image
-                    src={item.image_url}
-                    alt={`message-upload-${item.upload_id}`}
-                    width={64}
-                    height={64}
-                    unoptimized
-                    className="h-full w-full object-cover"
-                  />
-                </div>
+                <ZoomableImagePreview
+                  src={item.image_url}
+                  alt={`message-upload-${item.upload_id}`}
+                  className="relative h-16 w-16 shrink-0 overflow-hidden rounded-xl bg-zinc-100"
+                  imageClassName="object-cover"
+                  affordance="compact"
+                />
                 <div className="min-w-0 flex-1">
                   <div className="flex items-center gap-2">
                     {!item.is_read ? (

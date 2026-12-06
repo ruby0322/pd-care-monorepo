@@ -1,6 +1,5 @@
 "use client";
 
-import Image from "next/image";
 import { X } from "lucide-react";
 
 import type { StaffAnnotationItem, StaffHistoryOverviewUploadItem } from "@/lib/api/staff";
@@ -18,6 +17,7 @@ import {
 import { activeSymptomLabels, symptomsFromApiFields } from "@/lib/symptoms";
 
 import { type HistoryUploadDraftVerdict } from "./history-upload-review-helpers";
+import { ZoomableImagePreview } from "@/components/zoomable-image-preview";
 
 type HistoryUploadAnnotationModalProps = {
   upload: StaffHistoryOverviewUploadItem;
@@ -65,19 +65,14 @@ export function HistoryUploadAnnotationModal({
         </div>
         <div className="grid gap-4 p-4 md:grid-cols-[minmax(0,1fr)_22rem]">
           <div className="md:self-start">
-            <div className="relative h-72 overflow-hidden rounded-xl bg-zinc-100 md:h-[26rem]">
-              {imageUrl ? (
-                <Image
-                  src={imageUrl}
-                  alt={`history-preview-${upload.upload_id}`}
-                  fill
-                  unoptimized
-                  className="object-contain"
-                />
-              ) : (
+            <ZoomableImagePreview
+              src={imageUrl}
+              alt={`history-preview-${upload.upload_id}`}
+              className="relative h-72 overflow-hidden rounded-xl bg-zinc-100 md:h-[26rem]"
+              placeholder={
                 <div className="flex h-full items-center justify-center text-sm text-zinc-400">{STAFF_REVIEW_COPY.loadingImage}</div>
-              )}
-            </div>
+              }
+            />
           </div>
 
           <div className="flex flex-col">

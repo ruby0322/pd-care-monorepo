@@ -2,11 +2,11 @@
 
 import clsx from "clsx";
 import { AlertTriangle, CalendarDays, CheckCircle, ChevronLeft, ChevronRight, ShieldAlert, XCircle } from "lucide-react";
-import Image from "next/image";
 import Link from "next/link";
 import { useParams } from "next/navigation";
 import { useEffect, useMemo, useState } from "react";
 
+import { ZoomableImagePreview } from "@/components/zoomable-image-preview";
 import { getReadableApiError } from "@/lib/api/client";
 import { fetchPatientUploadDetail, PatientUploadDetailResponse } from "@/lib/api/upload-history";
 
@@ -117,16 +117,14 @@ export default function PatientUploadDetailPage() {
         </div>
       </div>
 
-      <div className="mt-5 overflow-hidden rounded-3xl border border-zinc-100 bg-zinc-50">
-        <Image
-          src={detail.image_url}
-          alt={`upload-${detail.upload_id}`}
-          width={1200}
-          height={1200}
-          unoptimized
-          className="h-auto w-full object-cover"
-        />
-      </div>
+      <ZoomableImagePreview
+        src={detail.image_url}
+        alt={`upload-${detail.upload_id}`}
+        layout="natural"
+        naturalSize={1200}
+        className="mt-5 overflow-hidden rounded-3xl border border-zinc-100 bg-zinc-50"
+        imageClassName="h-auto w-full object-cover"
+      />
 
       <div className="mt-5 rounded-2xl border border-zinc-100 bg-white px-4 py-4">
         <div className="flex items-center justify-between gap-2">

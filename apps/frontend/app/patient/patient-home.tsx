@@ -1,6 +1,7 @@
 "use client";
 
 import { PatientDailyCalendar } from "@/components/patient-daily-calendar";
+import { ZoomableImagePreview } from "@/components/zoomable-image-preview";
 import { LatestNewsStrip } from "@/components/patient/latest-news-strip";
 import { OnboardingGuideBanner } from "@/components/patient/onboarding-guide-banner";
 import { getApiErrorDetail } from "@/lib/api/client";
@@ -18,7 +19,6 @@ import { clearPatientSession, getPatientSession } from "@/lib/auth/patient-sessi
 import { setActiveApp } from "@/lib/auth/principal-session";
 import { getStaffSession, setStaffSession } from "@/lib/auth/staff-session";
 import { Camera, MessageSquare, UserRound } from "lucide-react";
-import Image from "next/image";
 import Link from "next/link";
 import { useRouter } from "next/navigation";
 import { useCallback, useEffect, useRef, useState } from "react";
@@ -379,16 +379,13 @@ export default function PatientHome({ latestNewsPost }: PatientHomeProps) {
                 )}
               </div>
               <div className="mt-2 flex items-center gap-3">
-                <div className="h-14 w-14 overflow-hidden rounded-xl bg-zinc-100">
-                  <Image
-                    src={latestMessage.image_url}
-                    alt={`message-preview-${latestMessage.upload_id}`}
-                    width={56}
-                    height={56}
-                    unoptimized
-                    className="h-full w-full object-cover"
-                  />
-                </div>
+                <ZoomableImagePreview
+                  src={latestMessage.image_url}
+                  alt={`message-preview-${latestMessage.upload_id}`}
+                  className="relative h-14 w-14 shrink-0 overflow-hidden rounded-xl bg-zinc-100"
+                  imageClassName="object-cover"
+                  affordance="compact"
+                />
                 <div className="min-w-0 flex-1">
                   <p className="truncate text-sm font-medium text-zinc-800">標註：{latestMessage.label}</p>
                   <p className="truncate text-xs text-zinc-600">{latestMessage.comment || "（無補充說明）"}</p>

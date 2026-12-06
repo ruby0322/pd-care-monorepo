@@ -17,6 +17,7 @@ import {
 } from "lucide-react";
 import clsx from "clsx";
 
+import { ImageLightbox } from "@/components/zoomable-image-preview";
 import { PatientDailyCalendar } from "@/components/patient-daily-calendar";
 import { getReadableApiError } from "@/lib/api/client";
 import {
@@ -201,19 +202,6 @@ export default function PatientDetailPage() {
   const uploadTotalPages = Math.max(1, Math.ceil(uploadTotal / uploadPageSize));
   const uploadRangeStart = uploadTotal === 0 ? 0 : (uploadPage - 1) * uploadPageSize + 1;
   const uploadRangeEnd = uploadTotal === 0 ? 0 : Math.min(uploadPage * uploadPageSize, uploadTotal);
-
-  useEffect(() => {
-    if (!previewImage) {
-      return;
-    }
-    const onKeyDown = (event: KeyboardEvent) => {
-      if (event.key === "Escape") {
-        setPreviewImage(null);
-      }
-    };
-    window.addEventListener("keydown", onKeyDown);
-    return () => window.removeEventListener("keydown", onKeyDown);
-  }, [previewImage]);
 
   async function handleSaveAnnotation(uploadId: number) {
     const label = editingLabel[uploadId] ?? "normal";
@@ -526,33 +514,11 @@ export default function PatientDetailPage() {
       </div>
 
       {previewImage ? (
-        <div
-          className="fixed inset-0 z-50 flex items-center justify-center bg-black/80 px-4 py-6"
-          onClick={() => setPreviewImage(null)}
-          role="dialog"
-          aria-modal="true"
-        >
-          <button
-            type="button"
-            className="absolute right-4 top-4 rounded-lg bg-white/15 px-3 py-2 text-sm text-white hover:bg-white/25"
-            onClick={() => setPreviewImage(null)}
-          >
-            關閉
-          </button>
-          <div
-            className="relative max-h-full w-full max-w-4xl overflow-hidden rounded-2xl bg-black/20"
-            onClick={(event) => event.stopPropagation()}
-          >
-            <Image
-              src={previewImage.url}
-              alt={`upload-${previewImage.uploadId}-preview`}
-              width={1600}
-              height={1600}
-              unoptimized
-              className="max-h-[85vh] w-full object-contain"
-            />
-          </div>
-        </div>
+        <ImageLightbox
+          src={previewImage.url}
+          alt={`upload-${previewImage.uploadId}-preview`}
+          onClose={() => setPreviewImage(null)}
+        />
       ) : null}
     </div>
   );

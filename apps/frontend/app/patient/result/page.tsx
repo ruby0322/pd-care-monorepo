@@ -2,11 +2,11 @@
 
 import clsx from "clsx";
 import { CalendarDays, RotateCcw } from "lucide-react";
-import Image from "next/image";
 import Link from "next/link";
 import { useSearchParams } from "next/navigation";
 import { Suspense, useEffect, useMemo, useState } from "react";
 
+import { ZoomableImagePreview } from "@/components/zoomable-image-preview";
 import { getApiErrorDetail, getReadableApiError } from "@/lib/api/client";
 import { getPatientUploadResult } from "@/lib/api/predict";
 import { fetchPatientUploadDetail } from "@/lib/api/upload-history";
@@ -327,21 +327,19 @@ function ResultPageInner() {
             <div className="absolute right-2 top-2 z-10 rounded-md bg-zinc-900/70 px-2 py-0.5 text-[10px] font-medium tracking-wide text-zinc-50">
               上傳 #{uploadId}
             </div>
-            {preview?.uploadId === uploadId && preview.url && !previewBroken ? (
-              <Image
-                src={preview.url}
-                alt={`upload-preview-${uploadId}`}
-                width={1200}
-                height={900}
-                unoptimized
-                className="h-auto w-full"
-                onError={() => setPreviewBroken(true)}
-              />
-            ) : (
-              <div className="flex aspect-[4/3] h-full w-full items-center justify-center text-xs text-zinc-500">
-                本次上傳預覽
-              </div>
-            )}
+            <ZoomableImagePreview
+              src={preview?.uploadId === uploadId && preview.url && !previewBroken ? preview.url : null}
+              alt={`upload-preview-${uploadId}`}
+              layout="natural"
+              naturalSize={1200}
+              imageClassName="h-auto w-full"
+              onImageError={() => setPreviewBroken(true)}
+              placeholder={
+                <div className="flex aspect-[4/3] h-full w-full items-center justify-center text-xs text-zinc-500">
+                  本次上傳預覽
+                </div>
+              }
+            />
           </div>
         ) : null}
 

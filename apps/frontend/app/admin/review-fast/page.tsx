@@ -6,6 +6,7 @@ import { useEffect, useMemo, useState } from "react";
 import { toast } from "sonner";
 
 import { useRapidReviewGridState } from "@/app/admin/_components/rapid-review-grid-state";
+import { ZoomableImagePreview } from "@/components/zoomable-image-preview";
 import { StaffAnnotationItem, StaffRapidReviewQueueItem } from "@/lib/api/staff";
 import {
   STAFF_ANNOTATION_LABEL_OPTIONS,
@@ -228,21 +229,16 @@ export default function AdminFastReviewPage() {
             </div>
 
             <div className="grid gap-4 p-4 md:grid-cols-[minmax(0,1fr)_18rem]">
-              <div className="relative h-72 overflow-hidden rounded-xl bg-zinc-100 md:h-[28rem]">
-                {imageUrlByUploadId[selectedItem.upload_id] ? (
-                  <Image
-                    src={imageUrlByUploadId[selectedItem.upload_id]}
-                    alt={`preview-${selectedItem.upload_id}`}
-                    fill
-                    unoptimized
-                    className="object-contain"
-                  />
-                ) : (
+              <ZoomableImagePreview
+                src={imageUrlByUploadId[selectedItem.upload_id] ?? null}
+                alt={`preview-${selectedItem.upload_id}`}
+                className="relative h-72 overflow-hidden rounded-xl bg-zinc-100 md:h-[28rem]"
+                placeholder={
                   <div className="flex h-full items-center justify-center text-sm text-zinc-400">
                     {STAFF_REVIEW_COPY.loadingImage}
                   </div>
-                )}
-              </div>
+                }
+              />
 
               <div className="flex flex-col gap-3">
                 <div className="flex flex-col gap-2 text-xs text-zinc-500">
